@@ -1,0 +1,6 @@
+expression-not-assigned:10:0:10:30::"Expression ""FRACTION.limit_denominator(10)"" is assigned to nothing":INFERENCE
+expression-not-assigned:11:0:11:36::"Expression ""Fraction(2, 3).limit_denominator(10)"" is assigned to nothing":INFERENCE
+expression-not-assigned:12:0:12:22::"Expression ""textwrap.dedent('  a')"" is assigned to nothing":INFERENCE
+expression-not-assigned:13:0:13:13::"Expression ""dedent('  a')"" is assigned to nothing":INFERENCE
+expression-not-assigned:14:0:14:23::"Expression ""'abc'.replace('a', 'b')"" is assigned to nothing":INFERENCE
+expression-not-assigned:16:0:16:12::"Expression ""NAME.strip()"" is assigned to nothing":INFERENCE

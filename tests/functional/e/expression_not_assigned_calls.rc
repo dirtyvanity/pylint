@@ -1,0 +1,5 @@
+[BASIC]
+calls-that-need-assignment=fractions.Fraction.limit_denominator,
+    textwrap.dedent,
+    builtins.str.replace,
+    builtins.str.strip

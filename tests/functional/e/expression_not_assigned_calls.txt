@@ -1,6 +1,16 @@
-expression-not-assigned:10:0:10:30::"Expression ""FRACTION.limit_denominator(10)"" is assigned to nothing":INFERENCE
-expression-not-assigned:11:0:11:36::"Expression ""Fraction(2, 3).limit_denominator(10)"" is assigned to nothing":INFERENCE
-expression-not-assigned:12:0:12:22::"Expression ""textwrap.dedent('  a')"" is assigned to nothing":INFERENCE
-expression-not-assigned:13:0:13:13::"Expression ""dedent('  a')"" is assigned to nothing":INFERENCE
-expression-not-assigned:14:0:14:23::"Expression ""'abc'.replace('a', 'b')"" is assigned to nothing":INFERENCE
-expression-not-assigned:16:0:16:12::"Expression ""NAME.strip()"" is assigned to nothing":INFERENCE
+expression-not-assigned:12:0:12:30::"Expression ""FRACTION.limit_denominator(10)"" is assigned to nothing":INFERENCE
+expression-not-assigned:13:0:13:36::"Expression ""Fraction(2, 3).limit_denominator(10)"" is assigned to nothing":INFERENCE
+expression-not-assigned:14:0:14:22::"Expression ""textwrap.dedent('  a')"" is assigned to nothing":INFERENCE
+expression-not-assigned:15:0:15:16::"Expression ""tw.dedent('  a')"" is assigned to nothing":INFERENCE
+expression-not-assigned:16:0:16:13::"Expression ""dedent('  a')"" is assigned to nothing":INFERENCE
+expression-not-assigned:17:0:17:9::"Expression ""dd('  a')"" is assigned to nothing":INFERENCE
+expression-not-assigned:18:0:18:23::"Expression ""'abc'.replace('a', 'b')"" is assigned to nothing":INFERENCE
+expression-not-assigned:19:0:19:28::"Expression ""str.replace('abc', 'a', 'b')"" is assigned to nothing":INFERENCE
+expression-not-assigned:21:0:21:12::"Expression ""NAME.strip()"" is assigned to nothing":INFERENCE
+expression-not-assigned:22:0:22:20::"Expression ""NAME.strip().strip()"" is assigned to nothing":INFERENCE
+expression-not-assigned:23:0:23:14::"Expression ""sorted([2, 1])"" is assigned to nothing":INFERENCE
+expression-not-assigned:28:8:28:20:Text.inherited:"Expression ""self.strip()"" is assigned to nothing":INFERENCE
+expression-not-assigned:29:8:29:23:Text.inherited:"Expression ""super().strip()"" is assigned to nothing":INFERENCE
+expression-not-assigned:40:0:40:12::"Expression ""Text.build()"" is assigned to nothing":INFERENCE
+expression-not-assigned:41:0:41:14::"Expression ""Text.default()"" is assigned to nothing":INFERENCE
+expression-not-assigned:61:4:61:26::"Expression ""NAME.replace('x', 'y')"" is assigned to nothing":INFERENCE

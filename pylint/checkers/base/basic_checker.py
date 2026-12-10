@@ -142,7 +142,9 @@ class BasicChecker(_BasicChecker):
             'Expression "%s" is assigned to nothing',
             "expression-not-assigned",
             "Used when an expression that is not a function call is assigned "
-            "to nothing. Probably something else was intended.",
+            "to nothing, or when the return value of a call listed in the "
+            "calls-that-need-assignment option is not used. Probably something "
+            "else was intended.",
         ),
         "W0108": (
             "Lambda may not be necessary",
@@ -269,15 +271,38 @@ class BasicChecker(_BasicChecker):
 
     reports = (("RP0101", "Statistics by type", report_by_type_stats),)
 
+    options = (
+        (
+            "calls-that-need-assignment",
+            {
+                "default": (),
+                "type": "csv",
+                "metavar": "<members names>",
+                "help": "Complete names of functions and methods whose return "
+                "value must be used. A call to one of them as a statement "
+                "on its own emits expression-not-assigned "
+                "(ex. 'builtins.str.replace').",
+            },
+        ),
+    )
+
     def __init__(self, linter: PyLinter) -> None:
         super().__init__(linter)
         self._trys: list[nodes.Try]
+        self._calls_that_need_assignment: set[str] = set()
+        self._calls_that_need_assignment_names: set[str] = set()
 
     def open(self) -> None:
         """Initialize visit variables and statistics."""
         py_version = self.linter.config.py_version
         self._py38_plus = py_version >= (3, 8)
         self._trys = []
+        self._calls_that_need_assignment = set(
+            self.linter.config.calls_that_need_assignment
+        )
+        self._calls_that_need_assignment_names = {
+            qname.rsplit(".", 1)[-1] for qname in self._calls_that_need_assignment
+        }
         self.linter.stats.reset_node_count()
 
     @utils.only_required_for_messages(
@@ -506,6 +531,13 @@ class BasicChecker(_BasicChecker):
                 self.add_message(
                     "pointless-exception-statement", node=node, confidence=INFERENCE
                 )
+            elif self._call_needs_assignment(node, name):
+                self.add_message(
+                    "expression-not-assigned",
+                    node=node,
+                    args=expr.as_string(),
+                    confidence=INFERENCE,
+                )
             return
 
         # Ignore if this is :
@@ -531,6 +563,34 @@ class BasicChecker(_BasicChecker):
             )
         else:
             self.add_message("pointless-statement", node=node)
+
+    def _call_needs_assignment(self, node: nodes.Expr, name: str) -> bool:
+        """Check whether the called function is in calls-that-need-assignment.
+
+        Inference only runs when the called name matches the last part of a
+        configured name, to keep the check cheap (see the heuristic above).
+        """
+        if not self._calls_that_need_assignment:
+            return False
+        func = node.value.func
+        if isinstance(func, nodes.Name):
+            # 'from textwrap import dedent as dd' is called as 'dd'
+            for stmt in func.lookup(name)[1]:
+                if isinstance(stmt, nodes.ImportFrom):
+                    name = stmt.real_name(name)
+        if name not in self._calls_that_need_assignment_names:
+            return False
+        if isinstance(node.parent, (nodes.Try, nodes.TryStar)) and node.parent.body == [
+            node
+        ]:
+            # The call is there for the exception it can raise
+            return False
+        inferred = utils.safe_infer(func)
+        if not isinstance(
+            inferred, (nodes.FunctionDef, bases.BoundMethod, bases.UnboundMethod)
+        ):
+            return False
+        return inferred.qname() in self._calls_that_need_assignment
 
     @staticmethod
     def _filter_vararg(

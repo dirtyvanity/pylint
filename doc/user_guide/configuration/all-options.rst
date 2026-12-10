@@ -610,6 +610,15 @@ Standard Checkers
 **Default:** ``""``
 
 
+.. _calls-that-need-assignment-option:
+
+--calls-that-need-assignment
+""""""""""""""""""""""""""""
+*Complete names of functions and methods whose return value must be used. A call to one of them as a statement on its own emits expression-not-assigned (ex. 'builtins.str.replace').*
+
+**Default:**  ``()``
+
+
 .. _class-attribute-naming-style-option:
 
 --class-attribute-naming-style
@@ -895,6 +904,8 @@ Standard Checkers
    bad-names = ["foo", "bar", "baz", "toto", "tutu", "tata"]
 
    bad-names-rgxs = []
+
+   calls-that-need-assignment = []
 
    # Possible choices: ['snake_case', 'camelCase', 'PascalCase', 'UPPER_CASE', 'any']
    class-attribute-naming-style = "any"

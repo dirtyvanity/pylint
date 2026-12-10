@@ -2,4 +2,7 @@
 calls-that-need-assignment=fractions.Fraction.limit_denominator,
     textwrap.dedent,
     builtins.str.replace,
-    builtins.str.strip
+    builtins.str.strip,
+    builtins.sorted,
+    functional.e.expression_not_assigned_calls.Text.build,
+    functional.e.expression_not_assigned_calls.Text.default

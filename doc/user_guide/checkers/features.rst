@@ -121,8 +121,9 @@ Basic checker Messages
   disable it if you're using those strings as documentation, instead of
   comments.
 :expression-not-assigned (W0106): *Expression "%s" is assigned to nothing*
-  Used when an expression that is not a function call is assigned to nothing.
-  Probably something else was intended.
+  Used when an expression that is not a function call is assigned to nothing,
+  or when the return value of a call listed in the calls-that-need-assignment
+  option is not used. Probably something else was intended.
 :unnecessary-pass (W0107): *Unnecessary pass statement*
   Used when a "pass" statement can be removed without affecting the behaviour
   of the code.
